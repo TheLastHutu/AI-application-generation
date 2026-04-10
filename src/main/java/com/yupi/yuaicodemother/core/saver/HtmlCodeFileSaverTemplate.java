@@ -6,10 +6,15 @@ import com.yupi.yuaicodemother.exception.BusinessException;
 import com.yupi.yuaicodemother.exception.ErrorCode;
 import com.yupi.yuaicodemother.model.enums.CodeGenTypeEnum;
 
+/**
+ * HTML代码文件保存器
+ *
+ * @author yupi
+ */
 public class HtmlCodeFileSaverTemplate extends CodeFileSaverTemplate<HtmlCodeResult> {
 
     @Override
-    public CodeGenTypeEnum getCodeType() {
+    protected CodeGenTypeEnum getCodeType() {
         return CodeGenTypeEnum.HTML;
     }
 
@@ -21,8 +26,9 @@ public class HtmlCodeFileSaverTemplate extends CodeFileSaverTemplate<HtmlCodeRes
     @Override
     protected void validateInput(HtmlCodeResult result) {
         super.validateInput(result);
-        if(StrUtil.isBlank(result.getHtmlCode())) {
-            throw new BusinessException(ErrorCode.SYSTEM_ERROR,"HTML 代码不能为空");
+        // HTML 代码不能为空
+        if (StrUtil.isBlank(result.getHtmlCode())) {
+            throw new BusinessException(ErrorCode.SYSTEM_ERROR, "HTML 代码不能为空");
         }
     }
 }

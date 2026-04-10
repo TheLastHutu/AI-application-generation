@@ -15,11 +15,10 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-
 /**
  * 用户 实体类。
  *
- * @author TheLastHutu
+ * @author <a href="https://github.com/liyupi">程序员鱼皮</a>
  */
 @Data
 @Builder
@@ -94,7 +93,7 @@ public class User implements Serializable {
     /**
      * 是否删除
      */
-    @Column("isDelete")
+    @Column(value = "isDelete", isLogicDelete = true)
     private Integer isDelete;
 
 }

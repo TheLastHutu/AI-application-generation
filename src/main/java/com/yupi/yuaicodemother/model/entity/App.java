@@ -4,6 +4,7 @@ import com.mybatisflex.annotation.Column;
 import com.mybatisflex.annotation.Id;
 import com.mybatisflex.annotation.KeyType;
 import com.mybatisflex.annotation.Table;
+
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
@@ -15,12 +16,10 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import javax.crypto.KeyGenerator;
-
 /**
  * 应用 实体类。
  *
- * @author TheLastHutu
+ * @author <a href="https://github.com/liyupi">程序员鱼皮</a>
  */
 @Data
 @Builder
@@ -105,7 +104,7 @@ public class App implements Serializable {
     /**
      * 是否删除
      */
-    @Column("isDelete")
+    @Column(value = "isDelete", isLogicDelete = true)
     private Integer isDelete;
 
 }

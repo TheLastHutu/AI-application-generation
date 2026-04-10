@@ -9,7 +9,7 @@ import com.yupi.yuaicodemother.model.enums.CodeGenTypeEnum;
 /**
  * 多文件代码保存器
  *
- * @author
+ * @author yupi
  */
 public class MultiFileCodeFileSaverTemplate extends CodeFileSaverTemplate<MultiFileCodeResult> {
 
@@ -36,5 +36,4 @@ public class MultiFileCodeFileSaverTemplate extends CodeFileSaverTemplate<MultiF
             throw new BusinessException(ErrorCode.SYSTEM_ERROR, "HTML代码内容不能为空");
         }
     }
-
 }
