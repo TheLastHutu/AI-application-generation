@@ -3,7 +3,7 @@ package com.yupi.yuaicodemother.core.parser;
 /**
  * 代码解析器策略接口
  * 
- * @author yupi
+ * @author TheLastHutu
  */
 public interface CodeParser<T> {
 

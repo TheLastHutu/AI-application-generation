@@ -13,7 +13,7 @@ import java.util.List;
 /**
  * 用户 服务层。
  *
- * @author <a href="https://github.com/liyupi">程序员鱼皮</a>
+ * @author TheLastHutu
  */
 public interface UserService extends IService<User> {
 
