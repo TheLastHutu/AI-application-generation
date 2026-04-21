@@ -1,6 +1,6 @@
 <template>
   <div id="userRegisterPage">
-    <h2 class="title">鱼皮 AI 应用生成 - 用户注册</h2>
+    <h2 class="title">AI应用生成 - 用户注册</h2>
     <div class="desc">不写一行代码，生成完整应用</div>
     <a-form :model="formState" name="basic" autocomplete="off" @finish="handleSubmit">
       <a-form-item name="userAccount" :rules="[{ required: true, message: '请输入账号' }]">
@@ -87,8 +87,8 @@ const handleSubmit = async (values: API.UserRegisterRequest) => {
 #userRegisterPage {
   --card-w: min(460px, 92vw);
   --content-w: min(360px, 82vw);
-  --text-main: #f7fbff;
-  --text-sub: rgba(239, 247, 255, 0.9);
+  --text-main: #111111;
+  --text-sub: #111111;
   --line: rgba(237, 246, 255, 0.7);
   position: relative;
   min-height: 100vh;
@@ -163,13 +163,13 @@ const handleSubmit = async (values: API.UserRegisterRequest) => {
   z-index: 2;
   width: var(--content-w);
   text-align: center;
-  color: rgba(238, 245, 252, 0.96);
+  color: var(--text-main);
   font-size: 13px;
   margin-bottom: 12px;
 }
 
 .tips :deep(a) {
-  color: #f5f8ff;
+  color: var(--text-main);
   text-decoration: none;
   margin-left: 4px;
   transition: opacity 0.2s ease, color 0.2s ease;
@@ -177,7 +177,7 @@ const handleSubmit = async (values: API.UserRegisterRequest) => {
 
 .tips :deep(a:hover) {
   opacity: 0.92;
-  color: #ffffff;
+  color: #111111;
 }
 
 :deep(.ant-form) {
@@ -197,13 +197,13 @@ const handleSubmit = async (values: API.UserRegisterRequest) => {
   border-radius: 999px;
   padding: 0 14px;
   height: 42px;
-  color: #f8fcff;
+  color: var(--text-main);
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3) inset;
   transition: box-shadow 0.2s ease, background 0.2s ease;
 }
 
 :deep(.ant-input::placeholder) {
-  color: rgba(240, 247, 255, 0.86);
+  color: rgba(17, 17, 17, 0.55);
 }
 
 :deep(.ant-input-affix-wrapper input.ant-input) {
@@ -213,7 +213,7 @@ const handleSubmit = async (values: API.UserRegisterRequest) => {
 }
 
 :deep(.ant-input-affix-wrapper .ant-input-password-icon) {
-  color: rgba(241, 248, 255, 0.9);
+  color: #111111;
 }
 
 :deep(.ant-input-affix-wrapper) {
@@ -240,7 +240,7 @@ const handleSubmit = async (values: API.UserRegisterRequest) => {
   border: 0;
   border-radius: 999px;
   background: linear-gradient(90deg, #5eb7ff, #7ecbff);
-  color: #ffffff;
+  color: #111111;
   box-shadow: 0 10px 25px rgba(77, 156, 219, 0.4);
   font-weight: 700;
   letter-spacing: 0.4px;
@@ -250,17 +250,17 @@ const handleSubmit = async (values: API.UserRegisterRequest) => {
 :deep(.ant-btn-primary:hover),
 :deep(.ant-btn-primary:focus) {
   background: linear-gradient(90deg, #54affb, #73c4fb);
-  color: #ffffff;
+  color: #111111;
   transform: translateY(-1px);
   box-shadow: 0 14px 28px rgba(77, 156, 219, 0.44);
 }
 
 :deep(.ant-form-item-explain-error) {
-  color: #f96082;
+  color: #111111;
 }
 
 :deep(.ant-form-item .ant-form-item-label > label) {
-  color: rgba(238, 246, 255, 0.94);
+  color: var(--text-main);
 }
 
 @media (max-width: 768px) {
