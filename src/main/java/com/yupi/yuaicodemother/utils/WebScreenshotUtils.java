@@ -92,10 +92,10 @@ public class WebScreenshotUtils {
      */
     private static WebDriver initChromeDriver(int width, int height) {
         try {
-            System.setProperty("webdriver.chrome.driver", "src/main/resources/drivers/chromedriver.exe");
+//            System.setProperty("webdriver.chrome.driver", "src/main/resources/drivers/chromedriver.exe");
 //            System.setProperty("wdm.chromeDriverMirror", "https://npmmirror.com/mirrors/chromedriver");
             // 自动管理 ChromeDriver
-//            WebDriverManager.chromedriver().setup();
+            WebDriverManager.chromedriver().setup();
             // 配置 Chrome 选项
             ChromeOptions options = new ChromeOptions();
             // 无头模式
