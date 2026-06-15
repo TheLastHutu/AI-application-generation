@@ -1,157 +1,184 @@
-# AI 零代码应用生成平台
+# AI Application Generation Platform
+
+AI Application Generation Platform 是一个前后端分离的 AI 应用生成系统。用户可以输入需求描述，由后端调用大模型生成 HTML 或 Vue 项目代码，并支持在线预览、可视化编辑、部署、截图封面、应用管理和后台管理。
+
+## 核心功能
+
+- 用户注册、登录、会话管理和权限校验
+- 通过 AI 对话生成 HTML 单页应用或 Vue 项目
+- 生成过程流式输出，前端实时展示生成进度
+- 生成应用在线预览、编辑、部署和源码下载
+- 应用封面截图并上传到对象存储
+- 应用、对话历史、用户等后台管理能力
+- Redis 会话存储、对话记忆和分布式限流
+- 基于 LangChain4j / LangGraph4j 的 AI 工作流和工具调用
+
+## 技术栈
+
+后端：
+
+- Java 21
+- Spring Boot 3.5.x
+- MyBatis-Flex
+- MySQL
+- Redis / Redisson / Spring Session
+- LangChain4j
+- LangGraph4j
+- 腾讯云 COS
+- Selenium / ChromeDriver
+- Knife4j / Springdoc OpenAPI
+
+前端：
+
+- Vue 3
+- TypeScript
+- Vite
+- Pinia
+- Vue Router
+- Ant Design Vue
+- Axios
+- Markdown-It / Highlight.js
+
+## 项目结构
+
+```text
+.
+├── sql/                                # 数据库初始化脚本
+├── src/main/java/com/yupi/yuaicodemother
+│   ├── ai/                             # AI 服务、模型、工具和安全护栏
+│   ├── config/                         # Spring、Redis、COS、AI 模型配置
+│   ├── controller/                     # HTTP API
+│   ├── core/                           # 代码生成、解析、保存、构建核心逻辑
+│   ├── langgraph4j/                    # AI 工作流节点、状态和工具
+│   ├── manager/                        # 对象存储等外部资源管理
+│   ├── model/                          # DTO、VO、实体和枚举
+│   ├── ratelimter/                     # 分布式限流
+│   ├── service/                        # 业务服务
+│   └── utils/                          # 工具类
+├── src/main/resources
+│   ├── application.yml                 # 公共配置模板，已脱敏
+│   ├── application-local.example.yml   # 本地配置示例
+│   ├── mapper/                         # MyBatis-Flex XML
+│   ├── prompt/                         # AI 系统提示词
+│   └── drivers/                        # ChromeDriver
+└── yu-ai-code-mother-frontend/         # Vue 前端项目
+```
 
-> 作者：[程序员鱼皮](https://yuyuanweb.feishu.cn/wiki/Abldw5WkjidySxkKxU2cQdAtnah)
->
-> 本项目为教学项目，提供完整视频教程 + 文字教程 + 简历写法 + 面试题解 + 答疑服务，帮你提升项目能力，给简历增加亮点！
->
-> ⭐️ 加入项目系列学习：[加入编程导航](https://www.codefather.cn/vip)
+## 启动前必须修改的配置
 
+公开仓库中的配置均已脱敏。启动前请先复制本地配置模板：
 
-## 一、项目介绍
+```bash
+cp src/main/resources/application-local.example.yml src/main/resources/application-local.yml
+```
 
-> 视频介绍：https://www.bilibili.com/video/BV1XsbSznEs4
+然后按实际环境修改：
 
-这是一套以 **AI 开发实战 + 后端架构设计** 为核心的项目教程，基于 Spring Boot 3 + LangChain4j + Vue 3 开发对标大厂的 **企业级 AI 代码生成平台**，带大家掌握新时代程序员必知必会的 AI 智能体开发、AI 工作流等前沿技术，大幅提升求职竞争力！
+- `spring.datasource.url`：MySQL 地址、端口和库名，建议写在本地 `application-local.yml`
+- `spring.datasource.username`：数据库用户名
+- `spring.datasource.password`：数据库密码
+- `spring.data.redis.host`：Redis 地址
+- `spring.data.redis.password`：Redis 密码，没有密码时留空
+- `langchain4j.open-ai.*.api-key`：大模型 API 密钥
+- `langchain4j.open-ai.*.base-url`：大模型服务地址
+- `cos.client.*`：对象存储域名、SecretId、SecretKey、地域和桶名
+- `pexels.api-key`：Pexels 图片搜索 API 密钥
+- `dashscope.api-key`：DashScope API 密钥
+- `code.deploy-host`：部署后应用的公网访问地址
 
-![](https://pic.yupi.icu/1/1753332293578-0ccc2a53-6d98-41a7-b714-16fa6a7f095f.png)
+前端环境文件可由示例文件复制得到：
 
+```bash
+cp yu-ai-code-mother-frontend/.env.development.example yu-ai-code-mother-frontend/.env.development
+cp yu-ai-code-mother-frontend/.env.production.example yu-ai-code-mother-frontend/.env.production
+```
 
+- `VITE_API_BASE_URL`：后端接口基础路径，开发环境通常为 `/api`
+- `VITE_DEPLOY_DOMAIN`：生成应用的访问域名
 
-### 4 大核心能力
+## 数据库初始化
 
-1）智能代码生成：用户输入需求描述，AI 自动分析并选择合适的生成策略，通过工具调用生成代码文件，采用流式输出让用户实时看到 AI 的执行过程。
+1. 创建 MySQL 数据库并执行初始化脚本：
 
-![](https://pic.yupi.icu/1/1753332332820-9ec614de-65a2-496d-b9b2-dc89c20d06c9.png)
+```bash
+mysql -u <在这里填入你的数据库用户名> -p < sql/create_table.sql
+```
 
+2. 确认 `application.yml` 或 `application-local.yml` 中的数据库连接信息与实际环境一致。
 
+3. 项目不会提交真实业务数据。请勿把含有客户、供应商、员工、手机号、邮箱、地址、登录日志、操作日志等信息的 SQL dump 上传到仓库。
 
-2）可视化编辑：生成的应用将实时展示，可以进入编辑模式，自由选择网页元素并且和 AI 对话来快速修改页面，直到满意为止。
+## 后端启动
 
-![](https://pic.yupi.icu/1/1753332451827-220a1df9-ea60-4646-bea0-64e5f73d15fe.png)
+确保本机已安装 Java 21、MySQL 和 Redis。
 
+```bash
+./mvnw clean package -DskipTests
+./mvnw spring-boot:run
+```
 
+Windows PowerShell 可使用：
 
-3）一键部署分享：可以将生成的应用一键部署到云端并自动截取封面图，获得可访问的地址进行分享，同时支持完整项目源码下载。
+```powershell
+.\mvnw.cmd spring-boot:run
+```
 
-![](https://pic.yupi.icu/1/1753332366033-187b00b1-8609-42b1-ba80-cf58bdb0e970.png)
+默认后端地址：
 
-查看精选案例：
+- API：`http://localhost:8123/api`
+- Knife4j：`http://localhost:8123/api/doc.html`
 
-![](https://pic.yupi.icu/1/1753332637580-d9e92c36-789d-4ded-b03b-16a1ac61dd27.png)
+## 前端启动
 
+```bash
+cd yu-ai-code-mother-frontend
+npm install
+npm run dev
+```
 
+默认前端开发地址由 Vite 输出，通常是 `http://localhost:5173`。开发环境下 `/api` 会通过 `vite.config.ts` 代理到 `http://localhost:8123`。
 
-4）企业级管理：提供用户管理、应用管理、系统监控、业务指标监控等后台功能，管理员可以设置精选应用、监控 AI 调用情况和系统性能。
+## 完整运行步骤
 
-![](https://pic.yupi.icu/1/1753281175326-d7ecfcb9-f034-4893-8e13-be0c5dcdacf6.png)
+1. 安装 Java 21、Node.js、MySQL、Redis。
+2. 执行 `sql/create_table.sql` 初始化数据库。
+3. 复制 `src/main/resources/application-local.example.yml` 为 `application-local.yml`。
+4. 复制前端 `.env.*.example` 文件为实际 `.env.*` 文件。
+5. 填写数据库、Redis、大模型、对象存储、Pexels、DashScope 等配置。
+6. 启动后端：`./mvnw spring-boot:run`。
+7. 启动前端：进入 `yu-ai-code-mother-frontend` 后执行 `npm install && npm run dev`。
+8. 打开前端页面，注册用户并开始创建应用。
 
-![](https://pic.yupi.icu/1/1753333524767-c89b8d1b-bc57-4094-ace7-1b37876f3f0b.png)
+## 常见问题
 
+`application-local.yml` 没有生效：
 
+检查 `spring.profiles.active` 是否为 `local`，并确认文件位于 `src/main/resources/application-local.yml`。
 
-![](https://pic.yupi.icu/1/1753332482457-e6b13118-e150-45e5-bf36-6cf355cbec19.png)
+后端启动时报数据库连接失败：
 
+确认 MySQL 已启动、数据库已创建、账号密码正确，并检查 JDBC URL 中的主机、端口和库名。
 
+Redis 连接失败：
 
-当你学会这个项目后，你不仅能开发 AI 代码生成器，更能灵活开发各种复杂的 AI 应用：AI 写作助手、AI 设计工具、AI 数据分析平台、AI PPT 制作大师，尽情发挥自己的想象力吧！
+确认 Redis 已启动。如果 Redis 没有设置密码，请将 `spring.data.redis.password` 留空。
 
+AI 生成失败：
 
+检查大模型 `api-key`、`base-url`、模型名称和账户额度。不同供应商的兼容模式路径可能不同。
 
-### 为什么做这个项目？
+截图或部署封面失败：
 
-1）大厂都在做：如今各大厂都在疯狂布局 AI 编程赛道，无论是网页端的 AI 应用生成器，还是客户端 IDE 和 AI 编程插件，已经成为风口。
+确认 ChromeDriver 可用，且 `cos.client.*` 配置正确。对象存储桶需要允许应用上传，并确保访问域名可公开读取或已按业务需求授权。
 
-2）找工作好用：随着 AI 发展，企业对 AI 开发者需求激增，掌握 AI 应用开发的程序员在求职时极具优势。
+前端请求 404 或跨域：
 
-3）技术值得学：此类项目的实现不仅需要 AI 智能体 / 工作流开发技术，还需要各种后端技术和架构设计能力。
+开发环境优先检查 `yu-ai-code-mother-frontend/vite.config.ts` 中 `/api` 代理目标是否指向后端 `http://localhost:8123`。
 
-![](https://pic.yupi.icu/1/1753325705083-12fe403e-93ba-4289-87cd-61ec83b57d5e.png)
+## 上传 GitHub 前的安全提醒
 
-
-
-## 二、项目优势
-
-本项目紧跟 AI 时代、选题新颖、**对标大厂** 产品业务、技术丰富。区别于增删改查的烂大街项目，鱼皮会带你实战大量新技术和企业应用场景，掌握层层递进的系统设计、项目扩展和优化方案，帮你成为 AI 时代企业的香饽饽，给你的简历和求职大幅增加竞争力！
-
-微服务 AI 全栈项目，技术丰富，玩透 AI 开发~
-
-![](https://pic.yupi.icu/1/1753272108623-c211ff4f-35ff-4f2c-bd5d-3a39a13d8f1c.png)
-
-业务场景真实，实践大量企业解决方案：
-
-![](https://pic.yupi.icu/1/1753290346736-47093142-ff4f-4b1d-8523-f6dea8de7e3c.png)
-
-鱼皮给大家讲的是 **通用的项目开发方法、企业级架构设计套路和最新的 AI 应用开发技术**，从这个项目中你可以学到：
-
-- 如何基于 LangChain4j 构建 AI 应用，实现真正的 AI 驱动业务？
-- 如何基于 LangGraph4j 实现 AI 工作流，实现复杂的 AI 智能体？
-- 如何设计 AI 工具调用机制，让 AI 智能生成复杂项目？
-- 如何实现 AI 流式输出 + 响应式编程，提升并发性能？
-- 如何使用 Spring Cloud Alibaba + Dubbo 实现微服务架构？
-- 如何设计复杂的 AI 对话记忆机制，实现多租户的 AI 服务架构？
-- 如何利用 AI Vibe Coding 和代码生成引擎，快速实现企业级系统？
-- 如何结合 Redis + Caffeine 构建高性能多级 AI 服务缓存？
-- 如何从性能、安全性、稳定性、成本等角度全方面优化项目？
-- 如何巧用多种设计模式，打造可扩展的企业级架构？
-- 如何构建企业级监控体系，实时掌握系统和 AI 服务的状态？
-- 如何实现动态网站浏览、网站截图和部署服务？
-
-此外，还能学会很多 AI 编程、系统架构设计、技术方案对比的方法，提升排查问题、自主解决 Bug 的能力。鱼皮还给大家提供了大量的项目扩展点，有能力的同学可以进一步拉开和别人的区分度，无限进步！
-
-
-
-### 鱼皮系列项目优势
-
-鱼皮的原创项目以 **实战** 为主，用 **全程直播** 的方式 **从 0 到 1** 带做，从需求分析、技术选型、项目设计、项目初始化、Demo 编写、前后端开发实现、项目优化、部署上线等，每个环节我都 **从理论到实践** 给大家讲的明明白白、每个细节都不放过！
-
-比起看网上的教程学习，鱼皮项目系列的优势：从学知识 => 实践项目 => 复习笔记 => 项目答疑 => 简历写法 => 面试题解的一条龙服务
-
-![](https://pic.yupi.icu/1/image-20250724150852970.png)
-
-编程导航已有 **近 20 套项目教程！** 每个项目的学习重点不同，几乎全都是前端 + 后端的 **全栈项目** 。
-
-详细请见：[https://codefather.cn/course](https://www.codefather.cn/course)（在该页面右侧有教程推荐和学习建议）
-
-往期项目介绍视频：[https://bilibili.com/video/BV1YvmbYbEgS](https://www.bilibili.com/video/BV1YvmbYbEgS/)
-
-![](https://pic.yupi.icu/1/1753338231169-664e7486-0f52-4153-a28b-0a8757012009.png)
-
-
-
-## 三、更多介绍
-
-功能模块：
-
-![](https://pic.yupi.icu/1/image%20(1).png)
-
-核心业务流程：
-
-![](https://pic.yupi.icu/1/image-20250724145913756.png)
-
-架构设计：
-
-![](https://pic.yupi.icu/1/AI%E5%BA%94%E7%94%A8%E7%94%9F%E6%88%90%E5%B9%B3%E5%8F%B0%E6%9E%B6%E6%9E%84%E5%9B%BE.png)
-
-
-## 第一期免费看
-
-第一期是公开讲解，给大家介绍项目背景、项目功能、技术选型、架构设计、教程计划等。
-
-视频地址：[https://www.bilibili.com/video/BV1Eq5DzcE9o](https://www.bilibili.com/video/BV1XsbSznEs4/)
-​	
-
-## 加入项目学习
-
-编程导航已有 **近 20 套项目教程**！每个项目的学习重点不同，几乎全都是前端 + 后端的 **全栈** 项目 。
-
-![](https://pic.yupi.icu/1/wechat_2025-07-24_115207_359.png)
-
-欢迎加入 [编程导航](https://mp.weixin.qq.com/s/I1oD6pAaWBvGLyFDT9AgvA?token=1925632390&lang=zh_CN)，加入后不仅可以全程跟学本项目，往期 [10+ 套原创项目教程](https://mp.weixin.qq.com/s/omIazLMQlTo9M3jFFH7NzQ?token=70787607&lang=zh_CN) 也都可以无限回看。还能享受更多原创技术资料、学习和求职指导、上百场面试回放视频，开启你的编程起飞之旅~
-
-🧧 助力新项目学习，给大家发放 **限时编程导航优惠券**，扫码即可领券加入。加入三天内不满意可全额退款，欢迎加入体验，名额有限，速来学习！
-
-<img width="404" alt="image" src="https://github.com/user-attachments/assets/56411098-b60e-4267-8ba2-4ebc5d416afc" />
-
-1 天不到 1 块钱，绝对是对自己最值的投资！成为编程导航会员后，可以解锁 10 多套项目的教程和资料，PC 网站和 APP 都可以学习，如图：
-
-![](https://pic.yupi.icu/1/image-20250120113756426-20250422160856746.png)
+- 不要提交 `src/main/resources/application-local.yml`、`.env`、IDE 配置、日志、构建产物、临时文件和数据库 dump。
+- 提交前扫描 API key、token、secret、password、数据库连接、Redis 密码、服务器 IP、私钥、access key。
+- SQL 文件只保留建表语句和必要的匿名示例数据，不上传真实手机号、邮箱、地址、客户、供应商、员工、登录日志或操作日志。
+- 如果密钥曾经出现在 Git 历史中，请立即在对应平台吊销并重新生成。删除 Git 历史不能让已经泄露的密钥恢复安全。
+- 对外发布时建议使用 orphan 分支或新仓库，只上传当前脱敏后的单次初始提交。

@@ -1,0 +1,61 @@
+spring:
+  datasource:
+    url: jdbc:mysql://<在这里填入你的数据库地址>:3306/yu_ai_code_mother?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+    username: <在这里填入你的数据库用户名>
+    password: <在这里填入你的数据库密码>
+  data:
+    redis:
+      host: <在这里填入你的 Redis 地址>
+      port: 6379
+      database: 0
+      password: <在这里填入你的 Redis 密码>
+
+langchain4j:
+  open-ai:
+    chat-model:
+      api-key: <在这里填入你的 API 密钥>
+      model-name: deepseek-chat
+      base-url: https://api.deepseek.com/v1
+      max-tokens: 8192
+      log-requests: false
+      log-responses: false
+    streaming-chat-model:
+      api-key: <在这里填入你的 API 密钥>
+      model-name: deepseek-chat
+      base-url: https://api.deepseek.com/v1
+      max-tokens: 8192
+      log-requests: false
+      log-responses: false
+    reasoning-streaming-chat-model:
+      base-url: https://api.deepseek.com
+      api-key: <在这里填入你的 API 密钥>
+      model-name: deepseek-chat
+      max-tokens: 8192
+      temperature: 0.1
+      log-requests: false
+      log-responses: false
+    routing-chat-model:
+      base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+      api-key: <在这里填入你的 API 密钥>
+      model-name: qwen-turbo
+      max-tokens: 100
+      log-requests: false
+      log-responses: false
+
+cos:
+  client:
+    host: <在这里填入你的对象存储访问域名>
+    secretId: <在这里填入你的对象存储 SecretId>
+    secretKey: <在这里填入你的对象存储 SecretKey>
+    region: <在这里填入你的对象存储地域>
+    bucket: <在这里填入你的对象存储桶名称>
+
+pexels:
+  api-key: <在这里填入你的 Pexels API 密钥>
+
+dashscope:
+  api-key: <在这里填入你的 API 密钥>
+  image-model: wan2.7-image
+
+code:
+  deploy-host: <在这里填入你的应用部署访问地址>
