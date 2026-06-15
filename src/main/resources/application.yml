@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: yu-ai-code-mother-backend
+  session:
+    store-type: redis
+    timeout: 2592000
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://<在这里填入你的数据库地址>:3306/yu_ai_code_mother?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+    username: <在这里填入你的数据库用户名>
+    password: <在这里填入你的数据库密码>
+  data:
+    redis:
+      host: <在这里填入你的 Redis 地址>
+      port: 6379
+      database: 0
+      password: <在这里填入你的 Redis 密码>
+      ttl: 3600
+  profiles:
+    active: local
+
+server:
+  port: 8123
+  servlet:
+    context-path: /api
+    session:
+      cookie:
+        max-age: 2592000
+
+springdoc:
+  group-configs:
+    - group: default
+      paths-to-match: /**
+      packages-to-scan: com.yupi.yuaicodemother.controller
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+code:
+  deploy-host: <在这里填入你的应用部署访问地址>
